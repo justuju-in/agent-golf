@@ -1,8 +1,8 @@
 # Agent Golf Cloudflare Tunnel CA fix
 
 This reproduces the eMudhra CA distrust already running in the standalone
-`agent-golf-tunnel` container on SSD large. The upstream image digest is the
-existing cloudflared 2026.10.0 image. Upgrading cloudflared is a separate change.
+`agent-golf-tunnel` container on SSD large. This follow-up upgrades the upstream
+cloudflared image from 2026.10.0 to 2026.12.2.
 
 The public `cloudflared-filtered-ca.pem` is the certificate bundle from the
 23 October 2026 SSD large remediation, with the remaining emSign Root CA - G1
@@ -13,6 +13,13 @@ It contains 147 certificates and omits all 17 certificates identified in the
 including the three affected emSign roots and Sectigo's AAA root. The
 Dockerfile selects it with `SSL_CERT_FILE` and disables fallback to the old CA
 directory with `SSL_CERT_DIR`.
+
+Cloudflare's 2026.12.2 release requires TLS 1.3 for tunnel connections to its
+edge. Confirm the server can connect with this release before the cutover. The
+2026.10.0 image remains the rollback target until the new tunnel is verified.
+Refresh and recheck the filtered CA bundle against the new upstream image's
+trust store before deployment; this PR retains the 23 October bundle so the
+eMudhra distrust stays explicit.
 
 ## Prepare on SSD large
 

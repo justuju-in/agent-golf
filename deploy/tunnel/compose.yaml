@@ -1,7 +1,7 @@
 services:
   agent-golf-tunnel:
     container_name: agent-golf-tunnel
-    image: local/agent-golf-tunnel:20261023-ca-git
+    image: local/agent-golf-tunnel:2026.12.2-ca
     build:
       context: .
     env_file:
