@@ -5,9 +5,12 @@ This reproduces the eMudhra CA distrust already running in the standalone
 existing cloudflared 2026.10.0 image. Upgrading cloudflared is a separate change.
 
 The public `cloudflared-filtered-ca.pem` is the certificate bundle from the
-23 October 2026 SSD large remediation. Its SHA-256 is
-`e9c7b63ee2623386e9b0a3ee32f499d01a8ea23dc83b8383ddff9f8e749543b7`.
-It contains 148 certificates and omits the two affected eMudhra roots. The
+23 October 2026 SSD large remediation, with the remaining emSign Root CA - G1
+removed after the 21 December advisory. Its SHA-256 is
+`fbdae04b6cee35eae8f5c4445859ad3eb51358a9308def771597f1a894c97506`.
+It contains 147 certificates and omits all 17 certificates identified in the
+[Amazon advisory](https://developer.amazon.com/apps-and-games/blogs/2026/12/compromised-emudhra-certificate-authorities),
+including the three affected emSign roots and Sectigo's AAA root. The
 Dockerfile selects it with `SSL_CERT_FILE` and disables fallback to the old CA
 directory with `SSL_CERT_DIR`.
 
