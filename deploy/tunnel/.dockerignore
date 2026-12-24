@@ -1,0 +1,6 @@
+*.env
+*.key
+*.p12
+*.pfx
+README.md
+compose.yaml

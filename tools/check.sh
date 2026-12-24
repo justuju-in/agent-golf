@@ -3,6 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+python3 tools/check-tunnel-ca.py
+
 ran=0
 
 # Counter and server tests (Python, standard library unittest).

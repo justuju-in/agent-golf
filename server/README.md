@@ -80,7 +80,7 @@ KEY=$(docker exec agent-golf python -m server.users alice alice_hackattic)
 
 ## Live site
 
-https://agent-golf.csbasics.in runs on our shared server behind a Cloudflare Tunnel: no ports are opened and no proxy runs on the server for it. Cloudflare serves HTTPS and accepts request bodies up to 100 MB (Free and Pro plans), so the app's own 20 MiB `file_too_large` is the limit students meet. Cloudflare's connector is the `agent-golf-tunnel` container (host network); it reaches the app on `127.0.0.1:8077`, because port 8000 is taken on that server. Leave the connector alone.
+https://agent-golf.csbasics.in runs on our shared server behind a Cloudflare Tunnel: no ports are opened and no proxy runs on the server for it. Cloudflare serves HTTPS and accepts request bodies up to 100 MB (Free and Pro plans), so the app's own 20 MiB `file_too_large` is the limit students meet. Cloudflare's connector is the `agent-golf-tunnel` container (host network); it reaches the app on `127.0.0.1:8077`, because port 8000 is taken on that server. Its CA fix and deployment procedure are in [deploy/tunnel/README.md](../deploy/tunnel/README.md); update it separately from the app container.
 
 To deploy a new version, in the server's `~/agent-golf` checkout of `feature/plan-002`:
 

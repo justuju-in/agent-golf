@@ -1,0 +1,12 @@
+services:
+  agent-golf-tunnel:
+    container_name: agent-golf-tunnel
+    image: local/agent-golf-tunnel:20261023-ca-git
+    build:
+      context: .
+    env_file:
+      - /etc/agent-golf/tunnel.env
+    command: ["tunnel", "--no-autoupdate", "run"]
+    user: "65532:65532"
+    network_mode: host
+    restart: unless-stopped
